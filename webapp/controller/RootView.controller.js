@@ -1,0 +1,1 @@
+sap.ui.define(["sap/ui/core/mvc/Controller"],function(n){"use strict";return n.extend("zchobani.pm.ZPM_526_MRO_RP.controller.RootView",{onInit:function(){},onAfterRendering:function(){var n=sap.ui.core.UIComponent.getRouterFor(this);n.navTo("TargetMainPage")}})});

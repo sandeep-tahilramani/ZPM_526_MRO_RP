@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema Namespace="ZPM_526_MRO_MATERIAL_REPORT_SRV" xml:lang="en" sap:schema-version="1"
+			xmlns="http://schemas.microsoft.com/ado/2008/09/edm"><Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+			<EntityType Name="SHMaterial" sap:content-version="1">
+				<Key><PropertyRef Name="MATNR"/></Key><Property Name="MATNR" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="MATKX" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="MATKL" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Group" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/></EntityType>
+			<EntityType Name="SHPlant" sap:content-version="1">
+				<Key><PropertyRef Name="WERKS"/></Key><Property Name="WERKS" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/><Property Name="NAME1" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Name" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="SHMaterialGrp" sap:content-version="1">
+				<Key><PropertyRef Name="MATKL"/></Key><Property Name="MATKL" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Group" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="WGBEZ" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="SHMaterialType" sap:content-version="1">
+				<Key><PropertyRef Name="MTART"/></Key><Property Name="MTART" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MTBEZ" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="SHStorageLoc" sap:content-version="1">
+				<Key><PropertyRef Name="LGORT"/></Key><Property Name="LGORT" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Storage location" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LGOBE" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="MainPage" sap:content-version="1">
+				<Key><PropertyRef Name="ROW_ID"/><PropertyRef Name="MATNR"/><PropertyRef Name="WERKS"/></Key><Property Name="ROW_ID" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Row ID" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MATNR" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="WERKS" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false"/><Property Name="MAKTX" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="BISMT" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Old Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="ATWRT" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Manufacturer" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="MMSTA" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material status" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="MATKL" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Group" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="MFRPN" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="MPN" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false"/><Property Name="MEINS" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="UoM" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/><Property Name="DISMM" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="MRP Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MINBE" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Reorder Point" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="BSTMI" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Min Lot Size" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="BSTMA" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Max Lot Size" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MABST" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Max Stock level" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ABCIN" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/><Property Name="LGORT" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Storage Location" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="LGPBE" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Bin Location" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="DLINL" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/><Property Name="InfoRecordExists" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="InfoRecordExists" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MTART" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/></EntityType>
+			<EntityType Name="ObjectPage" sap:content-version="1">
+				<Key><PropertyRef Name="MATNR"/><PropertyRef Name="WERKS"/><PropertyRef Name="INFNR"/></Key><Property Name="MATNR" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="WERKS" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/><Property Name="INFNR" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Infor Record #" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LIFNR" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Supplier" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="NAME1" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Supplier Name" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="IDNLF" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Supplier Material #" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="Download" sap:content-version="1">
+				<Key><PropertyRef Name="ROW_ID"/><PropertyRef Name="MATNR"/><PropertyRef Name="WERKS"/></Key><Property Name="ROW_ID" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Row ID" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MATNR" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="WERKS" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/><Property Name="MAKTX" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="BISMT" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Old Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="ATWRT" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Manufacturer" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="MMSTA" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Status" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="MATKL" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Group" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MFRPN" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="MPN" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false"/><Property Name="MEINS" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="UoM" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/><Property Name="DISMM" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="MRP Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MINBE" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Reorder Point" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="BSTMI" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Min Lot Size" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="BSTMA" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Max Lot Size" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MABST" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Max Stock level" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ABCIN" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/><Property Name="LGORT" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Storage Location" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LGPBE" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Storage Bin" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="DLINL" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/><Property Name="InfoRecordExists" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="InfoRecordExists" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="INFNR" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Info Record" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LIFNR" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Supplier" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="NAME1" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Supplier Name" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="IDNLF" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Supplier Material #" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MTART" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="SHMaterialStatus" sap:content-version="1">
+				<Key><PropertyRef Name="MMSTA"/></Key><Property Name="MMSTA" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Plant-Specific Material Status"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false"/><Property Name="MTSTB" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Description of material status"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityContainer Name="ZPM_526_MRO_MATERIAL_REPORT_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="SHMaterialSet" EntityType="ZPM_526_MRO_MATERIAL_REPORT_SRV.SHMaterial" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="SHPlantSet" EntityType="ZPM_526_MRO_MATERIAL_REPORT_SRV.SHPlant" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="SHMaterialGrpSet" EntityType="ZPM_526_MRO_MATERIAL_REPORT_SRV.SHMaterialGrp" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="SHMaterialTypeSet" EntityType="ZPM_526_MRO_MATERIAL_REPORT_SRV.SHMaterialType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="SHStorageLocSet" EntityType="ZPM_526_MRO_MATERIAL_REPORT_SRV.SHStorageLoc" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="MainPageSet" EntityType="ZPM_526_MRO_MATERIAL_REPORT_SRV.MainPage" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="ObjectPageSet" EntityType="ZPM_526_MRO_MATERIAL_REPORT_SRV.ObjectPage" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="DownloadSet" EntityType="ZPM_526_MRO_MATERIAL_REPORT_SRV.Download" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="SHMaterialStatusSet" EntityType="ZPM_526_MRO_MATERIAL_REPORT_SRV.SHMaterialStatus" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/></EntityContainer><atom:link rel="self"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES200/sap/opu/odata/sap/ZPM_526_MRO_MATERIAL_REPORT_SRV/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/><atom:link rel="latest-version"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES200/sap/opu/odata/sap/ZPM_526_MRO_MATERIAL_REPORT_SRV/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

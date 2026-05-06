@@ -1,0 +1,71 @@
+<mvc:View controllerName="zchobani.pm.ZPM_526_MRO_RP.controller.ObjPage" height="100%" xmlns="sap.uxap" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:m="sap.m" xmlns:f="sap.f" xmlns:smartTable="sap.ui.comp.smarttable" xmlns:form="sap.ui.layout.form" 	xmlns:layout="sap.ui.layout">
+	<m:Page showNavButton="true" navButtonPress="onNavBack">
+		<ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="true" preserveHeaderStateOnScroll="true"
+			headerContentPinnable="true" isChildPage="true" upperCaseAnchorBar="false" showFooter="true">
+			<headerTitle>
+				<ObjectPageDynamicHeaderTitle>
+					<expandedHeading>
+						<m:Title text="MRO Details" wrapping="true" class="sapUiSmallMargin"/>
+					</expandedHeading>
+				</ObjectPageDynamicHeaderTitle>
+			</headerTitle>
+			<headerContent>
+				<layout:VerticalLayout class="sapUiSmallMargin">
+					<m:Label text="Plant" design="Bold" />
+					<m:ObjectAttribute id="plant"/>
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiSmallMargin">
+					<m:Label text="Material" design="Bold"/>
+					<m:ObjectAttribute id="mat"/>
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiSmallMargin">
+					<m:Label text="Material Description" design="Bold"/>
+					<m:ObjectAttribute id="matDesc"/>
+				</layout:VerticalLayout>
+			</headerContent>
+			<sections>
+				<ObjectPageSection title="InfoRecord Details">
+					<subSections>
+						<ObjectPageSubSection>
+							<blocks>
+								<m:Table id="equiptable" items="{detpage>/ObjPage}" mode="None">
+									<m:columns>
+										<m:Column>
+											<m:Label text="InfoRecord"/>
+										</m:Column>
+										<m:Column hAlign="Center">
+											<m:Label text="Supplier"/>
+										</m:Column>
+										<m:Column>
+											<m:Label text="Supplier Name"/>
+										</m:Column>
+										<m:Column hAlign="Center">
+											<m:Label text="Supplier Material No"/>
+										</m:Column>
+									</m:columns>
+									<m:items>
+										<m:ColumnListItem>
+											<m:cells>
+												<m:Text visible="true" text="{detpage>INFNR}"/>
+											</m:cells>
+											<m:cells>
+												<m:Text visible="true" text="{detpage>LIFNR}"/>
+											</m:cells>
+											<m:cells>
+												<m:Text visible="true" text="{detpage>NAME1}"/>
+											</m:cells>
+											<m:cells>
+												<m:Text visible="true" text="{detpage>IDNLF}"/>
+											</m:cells>
+										</m:ColumnListItem>
+									</m:items>
+								</m:Table>
+							</blocks>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+			</sections>
+		</ObjectPageLayout>
+	</m:Page>
+</mvc:View>

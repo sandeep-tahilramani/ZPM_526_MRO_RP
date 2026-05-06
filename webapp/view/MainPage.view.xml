@@ -1,0 +1,211 @@
+<mvc:View controllerName="zchobani.pm.ZPM_526_MRO_RP.controller.MainPage" xmlns="sap.m" xmlns:f="sap.f" xmlns:mvc="sap.ui.core.mvc"
+	height="100%" xmlns:smartTable="sap.ui.comp.smarttable" xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+	xmlns:sv="sap.ui.comp.smartvariants">
+	<f:DynamicPage id="dynamicPageId" toggleHeaderOnTitleClick="false">
+		<!-- DynamicPage Title -->
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<sv:SmartVariantManagement id="SVM01" persistencyKey="ZKey" showShare="true" showExecuteOnSelection="true" entitySet="MainPageSet"/>
+				</f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+		<!-- DynamicPage Content -->
+		<f:header>
+			<f:DynamicPageHeader>
+				<f:content>
+					<smartFilterBar:SmartFilterBar id="smartFilterBar" useToolbar="false" entitySet="MainPageSet" persistencyKey="ZFilterBar"
+						smartVariant="SVM01" enableBasicSearch="false" search="onFilter" filterChange="onFilterChange">
+						<smartFilterBar:controlConfiguration>
+							<smartFilterBar:ControlConfiguration key="MATNR" index="0" mandatory="notMandatory" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+							<smartFilterBar:ControlConfiguration key="MATKL" index="1" mandatory="notMandatory" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+							<smartFilterBar:ControlConfiguration key="WERKS" index="2" filterType="single" mandatory="mandatory" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+							<smartFilterBar:ControlConfiguration key="LGORT" index="3" mandatory="notMandatory" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+							<smartFilterBar:ControlConfiguration key="MTART" index="4" mandatory="notMandatory" visibleInAdvancedArea="true">
+								<smartFilterBar:defaultFilterValues>
+									<smartFilterBar:SelectOption operator="EQ" low="ERSA"></smartFilterBar:SelectOption>
+								</smartFilterBar:defaultFilterValues>
+							</smartFilterBar:ControlConfiguration>
+							<smartFilterBar:ControlConfiguration key="LGPBE" index="5" mandatory="notMandatory" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+							<smartFilterBar:ControlConfiguration key="MFRPN" index="6" mandatory="notMandatory" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+							<smartFilterBar:ControlConfiguration key="BISMT" index="7" mandatory="notMandatory" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+							<smartFilterBar:ControlConfiguration key="MMSTA" index="8" filterType="single" mandatory="notMandatory" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+							<smartFilterBar:ControlConfiguration key="ATWRT" index="9" mandatory="notMandatory" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+						</smartFilterBar:controlConfiguration>
+						<smartFilterBar:layoutData>
+							<FlexItemData shrinkFactor="0"/>
+						</smartFilterBar:layoutData>
+					</smartFilterBar:SmartFilterBar>
+				</f:content>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<ScrollContainer vertical="true" horizontal = "true"  height="100%" focusable="true">
+				<Table id="mainTable" inset="false" items="{/}" alternateRowColors="false" growing="true" growingThreshold="1000" growingScrollToLoad="false" 
+					updateFinished="onUpdateFinishedEquip" fixedLayout="false" width="130%" height="50%" mode="MultiSelect">
+					<headerToolbar>
+						<OverflowToolbar design="Solid">
+							<Title id="tabtitle"/>
+							<ToolbarSpacer/>
+							<OverflowToolbarButton icon="sap-icon://excel-attachment" type="Transparent" press="getExcelData"/>
+						</OverflowToolbar>
+					</headerToolbar>
+					<columns>
+						<Column width="80px">
+							<Text text="Material"/>
+						</Column>
+						<Column width="60px">
+							<Text text="Plant"/>
+						</Column>
+						<Column width="150px">
+							<Text text="Mat Desc"/>
+						</Column>
+						<!--BOC:  BIZAPP2024-732:LTIVGHODEKAR: 20/11/2024-->
+						<Column width="100px">
+							<Text text="Critical Spare Part" />
+						</Column>
+						<!--EOC:  BIZAPP2024-732:LTIVGHODEKAR: 20/11/2024-->
+						<Column width="100px">
+							<Text text="Old Material"/>
+						</Column>
+						<!--BIZPS2022-695 Start -->
+						<Column width="100px">
+							<Text text="Manufacturer"/>
+						</Column>
+						<!--BIZPS2022-695 End -->
+						<!--BIZPS2022-628 Start -->
+						<Column width="50px">
+							<Text text="Mat Status"/>
+						</Column>
+						<!--BIZPS2022-628 End -->
+						<Column width="80px" hAlign="Center">
+							<Text text="Mat Group"/>
+						</Column>
+						<Column width="80px">
+							<Text text="MPN"/>
+						</Column>
+						<Column  width="50px">
+							<Text text="UoM"/>
+						</Column>
+						<Column hAlign="Center" width="50px">
+							<Text text="MRP Type"/>
+						</Column>
+						<!-- Error -->
+						<Column width="80px" hAlign="Right">
+							<Text text="Reord Pt"/>
+						</Column>
+						<!--BIZPS2022-628 Start -->
+						<!--	<Column>
+								<Text text="Min Lot"/>
+							</Column> -->
+						<!--BIZPS2022-628 End -->
+						<Column  width="80px" hAlign="Right">
+							<Text text="Max Stock Lvl"/>
+						</Column>
+						<Column width="60px" hAlign="Center">
+							<Text text="Storage Loc"/>
+						</Column>
+						<Column width="80px">
+							<Text text="Bin Loc"/>
+						</Column>
+						<!--BIZPS2022-628 Start 
+							<Column  hAlign="Center">
+								<Text text="Supp Name"/>
+							</Column>
+							BIZPS2022-628 End -->
+						<Column hAlign="Center" width="70px">
+							<Text text="CC Phy Inv"/>
+						</Column>
+						<Column width="100px">
+							<Text text="Last Count Dt."/>
+						</Column>
+						<Column hAlign="End">
+							<Text text="Y/N"/>
+						</Column>
+					</columns>
+					<items>
+						<ColumnListItem type="Navigation" press="onListItemPress" id="colsList">
+							<cells width="50px">
+								<Text text="{MATNR}"/>
+							</cells>
+							<cells>
+								<Text text="{WERKS}"/>
+							</cells>
+							<cells>
+								<Text text="{MAKTX}"/>
+							</cells>
+							<!--BOC:  BIZAPP2024-732:LTIVGHODEKAR: 20/11/2024-->
+							<cells>
+									<Text text="{CRITICAL_PART}"/>
+							</cells>
+							<!--EOC:  BIZAPP2024-732:LTIVGHODEKAR: 20/11/2024-->
+							<cells>
+								<Text text="{BISMT}"/>
+								<!--BIZPS2022-695 Start -->
+							</cells>
+							<cells>
+								<Text text="{ATWRT}"/>
+								<!--BIZPS2022-695 End -->
+							</cells>
+							<!--BIZPS2022-628 Start -->
+							<cells>
+								<Text text="{MMSTA}"/>
+							</cells>
+							<!--BIZPS2022-628 End -->
+							<cells>
+								<Text text="{MATKL}"/>
+							</cells>
+							<cells>
+								<Text text="{MFRPN}"/>
+							</cells>
+							<cells>
+								<Text text="{MEINS}"/>
+							</cells>
+							<cells>
+								<Text text="{DISMM}"/>
+							</cells>
+							<cells>
+								<Text text="{MINBE}"/>
+							</cells>
+							<!-- Error -->
+							<!--BIZPS2022-628 Start 
+								<cells>
+									<Text text="{BSTMI}"/>
+								</cells>
+								BIZPS2022-628 End-->
+							<cells>
+								<Text text="{MABST}"/>
+							</cells>
+							<cells>
+								<Text text="{LGORT}"/>
+							</cells>
+							<cells>
+								<Text text="{LGPBE}"/>
+							</cells>
+							<!--BIZPS2022-628 Start	
+								<cells>
+									<Text text="{NAME1}"/>
+								</cells>
+								BIZPS2022-628 End -->
+							<cells>
+								<Text text="{ABCIN}"/>
+							</cells>
+							<cells>
+									<Text text="{path: 'DLINL_STRING'}"/>
+							</cells>
+							<cells>
+								<Text text="{InfoRecordExists}"/>
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+	
+			</ScrollContainer>
+		</f:content>
+		<f:footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>
+			</OverflowToolbar>
+		</f:footer>
+	</f:DynamicPage>
+</mvc:View>

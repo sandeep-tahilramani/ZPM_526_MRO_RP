@@ -1,0 +1,1 @@
+sap.ui.define(["zchobani/pm/ZPM_526_MRO_RP/controller/RootView.controller"],function(o){"use strict";QUnit.module("RootView Controller");QUnit.test("I should test the RootView controller",function(t){var e=new o;e.onInit();t.ok(e)})});

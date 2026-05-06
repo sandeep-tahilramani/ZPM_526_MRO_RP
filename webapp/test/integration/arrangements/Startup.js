@@ -1,0 +1,1 @@
+sap.ui.define(["sap/ui/test/Opa5"],function(t){"use strict";return t.extend("zchobani.pm.ZPM_526_MRO_RP.test.integration.arrangements.Startup",{iStartMyApp:function(t){var a=t||{};a.delay=a.delay||50;this.iStartMyUIComponent({componentConfig:{name:"zchobani.pm.ZPM_526_MRO_RP",async:true},hash:a.hash,autoWait:a.autoWait})}})});
